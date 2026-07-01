@@ -2,12 +2,12 @@ import { Request, Response, NextFunction } from "express";
 import { getCallerKey } from "../utils/callerIdentifier";
 import { applyFixedWindow } from "../algorithms/fixedWindow";
 import { applyTokenBucket } from "../algorithms/tokenBucket";
-import { getStore } from "../stores/storeInterface";
+import { createStore } from "../stores/storeInterface";
 import { setRateLimitHeaders, sendRateLimited } from "../utils/headers";
 import type { RouteConfig } from "../config/limiterConfig";
 
 export function createRateLimiter(config: RouteConfig) {
-  const store = getStore();
+  const store = createStore();
 
   return async (req: Request, res: Response, next: NextFunction) => {
     const callerId = getCallerKey(req, config.callerKey || "ip");

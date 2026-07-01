@@ -17,7 +17,7 @@ import { MemoryStore } from "./memoryStore";
 
 let defaultStore: IStore;
 
-export function getStore(): IStore {
+export function createStore(): IStore {
   if (!defaultStore) {
     defaultStore = new MemoryStore();
   }
