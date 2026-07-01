@@ -3,6 +3,7 @@ import { IStore } from "../stores/storeInterface";
 export interface FixedWindowResult {
   allowed: boolean;
   remaining: number;
+  retryAfterSec: number;
 }
 
 export async function applyFixedWindow(
@@ -21,6 +22,7 @@ export async function applyFixedWindow(
   const used = count;
   const remaining = Math.max(0, maxRequests - used);
   const allowed = used <= maxRequests;
+  const retryAfterSec = Math.ceil((resetTime - now) / 1000);
 
-  return { allowed, remaining };
+  return { allowed, remaining, retryAfterSec };
 }
