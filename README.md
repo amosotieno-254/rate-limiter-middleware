@@ -17,7 +17,7 @@ For production (multiple server copies), it uses **Redis** so all copies share t
 ## Installation
 
 ```bash
-git clone <your-repo-url>
+git clone <https://github.com/amosotieno-254/rate-limiter-middleware.git>
 cd rate-limiter-middleware
 npm install
 
