@@ -13,6 +13,25 @@ export class MemoryStore implements IStore {
   private windows = new Map<string, WindowEntry>();
   private buckets = new Map<string, BucketEntry>();
 
+  private locks = new Map<string, Promise<void>>();
+
+  private async withLock<T>(key: string, fn: () => T | Promise<T>): Promise<T> {
+    while (this.locks.has(key)) {
+      await this.locks.get(key);
+    }
+    let resolve: () => void;
+    const promise = new Promise<void>((r) => {
+      resolve = r;
+    });
+    this.locks.set(key, promise);
+    try {
+      return await fn();
+    } finally {
+      this.locks.delete(key);
+      resolve!();
+    }
+  }
+
   async incrementAndGetFixedWindow(
     key: string,
     windowMs: number,
